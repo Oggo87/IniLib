@@ -116,9 +116,17 @@ namespace IniLib {
     bool IniFile::load(const std::string& filename) {
         std::ifstream file(filename);
         if (!file.is_open()) return false;
+        return parse(file);
+    }
 
+    bool IniFile::loadFromString(const std::string& text) {
+        std::istringstream stream(text);
+        return parse(stream);
+    }
+
+    bool IniFile::parse(std::istream& stream) {
         std::string line, currentSection;
-        while (std::getline(file, line)) {
+        while (std::getline(stream, line)) {
             line = trim(removeComment(line));
             if (line.empty()) continue;
 

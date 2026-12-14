@@ -40,6 +40,7 @@ SOFTWARE.
 #endif
 #endif
 
+#include <iosfwd>
 #include <string>
 #include <unordered_map>
 #include <vector>
@@ -368,6 +369,13 @@ namespace IniLib {
         bool load(const std::string& filename);
 
         /**
+         * @brief Loads an INI configuration from text in memory
+         * @param text The INI text, as it would be in a file
+         * @return true if the text was successfully parsed
+         */
+        bool loadFromString(const std::string& text);
+
+        /**
          * @brief Saves the current INI configuration to a file
          * @param filename The path of the file to save to
          * @return true if the file was successfully saved, false otherwise
@@ -471,6 +479,13 @@ namespace IniLib {
         std::unordered_map<std::string, IniSection> sections; ///< Map of section names and sections
 
         friend class IniSection; ///< Allow IniSection to access private members
+
+        /**
+         * @brief Parses INI lines from a stream into the sections
+         * @param stream The stream to read from
+         * @return true when the stream was read
+         */
+        bool parse(std::istream& stream);
 
         /**
          * @brief Trims whitespace from both ends of a string
