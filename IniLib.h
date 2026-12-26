@@ -454,6 +454,12 @@ namespace IniLib {
         size_t sectionCount() const;
 
         /**
+         * @brief Returns the names of all sections, lowercase as stored
+         * @return std::vector<std::string> The section names, in no particular order
+         */
+        std::vector<std::string> sectionNames() const;
+
+        /**
          * @brief Returns the number of keys in a section
          * @param section The section to count keys in
          * @return size_t The number of keys in the section

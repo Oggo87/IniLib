@@ -206,6 +206,15 @@ namespace IniLib {
         return sections.size();
     }
 
+    std::vector<std::string> IniFile::sectionNames() const {
+        std::vector<std::string> names;
+        names.reserve(sections.size());
+        for (const auto& section : sections) {
+            names.push_back(section.first);
+        }
+        return names;
+    }
+
     size_t IniFile::keyCount(const std::string& section) const {
         auto secIt = sections.find(toLower(section));
         if (secIt != sections.end()) {
